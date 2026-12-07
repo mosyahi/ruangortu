@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { href: "/imunisasi", label: "Imunisasi", activeClass: "bg-[#e9f4ff] text-[#246da8]" },
   { href: "/tumbuh", label: "Tumbuh & MPASI", activeClass: "bg-[#fff5d6] text-[#9b660d]" },
   { href: "/pustaka", label: "Pustaka", activeClass: "bg-[#f2edff] text-[#6446a6]" },
+  { href: "/panduan", label: "Panduan", activeClass: "bg-[#ffede2] text-[#d4623e]" },
 ];
 
 export function SiteHeader() {

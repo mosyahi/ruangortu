@@ -401,9 +401,10 @@ export function DoseCalculatorWidget() {
               {oralitPerBab}
             </p>
             <p className="text-xs leading-relaxed text-[#4b6f8d]">
-              Larutkan 1 sachet Oralit dalam tepat 200 ml air matang suhu ruang.
-              Berikan perlahan sesendok demi sesendok (1 sendok tiap 1–2 menit)
-              agar tidak memicu muntah.
+              Acuan WHO &amp; Kemenkes RI (Lintas Diare): usia &lt;2 tahun (BB
+              &lt;12 kg) 50–100 ml; usia ≥2 tahun (BB ≥12 kg) 100–200 ml tiap
+              BAB cair. Larutkan 1 sachet Oralit dalam tepat 200 ml air matang
+              suhu ruang dan berikan perlahan sesendok demi sesendok.
             </p>
           </div>
 
