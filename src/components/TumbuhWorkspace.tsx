@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { BabyMpasiScene } from "@/components/AnimatedScenes";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
+import { WarningAlertBox } from "@/components/WarningAlertBox";
 import {
   DOMAIN_LABELS,
   getMilestoneStageForAge,
@@ -85,46 +87,50 @@ export function TumbuhWorkspace() {
 
   return (
     <main className="animate-ro-fade-up mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
-      {/* Header + 2-Tab Switcher */}
-      <div className="rounded-3xl border-[1.5px] border-[#f5e3b3] bg-gradient-to-r from-[#fff8e1] via-white to-[#fff8f3] p-5 sm:p-6">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div className="space-y-1">
-            <span className="inline-block rounded-full border border-[#f2dc9b] bg-white px-3 py-0.5 text-xs font-bold text-[#9d6910]">
+      {/* Header with Animated Baby & Steaming MPASI Scene */}
+      <div className="rounded-[2rem] border-2 border-[#f5e1ad] bg-gradient-to-br from-[#fff8e0] via-white to-[#fff9f4] p-5 sm:p-6">
+        <div className="flex flex-col-reverse items-center gap-4 sm:flex-row sm:justify-between">
+          <div className="space-y-2 text-center sm:text-left">
+            <span className="inline-block rounded-full border border-[#f2dc9b] bg-white px-3 py-0.5 text-xs font-extrabold text-[#9b660d]">
               Stimulasi &amp; Gizi Harian
             </span>
-            <h1 className="text-2xl font-extrabold tracking-tight text-[#3a2a24]">
+            <h1 className="text-2xl font-extrabold tracking-tight text-[#362620]">
               Milestone KPSP &amp; Panduan MPASI
             </h1>
-            <p className="text-sm text-[#6d5950]">
+            <p className="max-w-xl text-sm text-[#6d5950]">
               Pantau perkembangan 4 aspek acuan Buku KIA/KPSP dan lihat ide menu
               MPASI lokal terjangkau sesuai usia anak.
             </p>
+
+            <div className="pt-1">
+              <div className="inline-flex w-fit rounded-full border-2 border-[#ecd6c7] bg-white p-0.5 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setTab("milestone")}
+                  className={`cursor-pointer rounded-full px-4 py-1.5 font-extrabold transition-colors ${
+                    tab === "milestone"
+                      ? "bg-[#d4623e] text-white"
+                      : "text-[#765f55] hover:text-[#362620]"
+                  }`}
+                >
+                  Milestone KPSP
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTab("mpasi")}
+                  className={`cursor-pointer rounded-full px-4 py-1.5 font-extrabold transition-colors ${
+                    tab === "mpasi"
+                      ? "bg-[#d4623e] text-white"
+                      : "text-[#765f55] hover:text-[#362620]"
+                  }`}
+                >
+                  Panduan MPASI
+                </button>
+              </div>
+            </div>
           </div>
 
-          <div className="inline-flex w-fit rounded-full border border-[#e6cfc0] bg-white p-0.5 text-xs">
-            <button
-              type="button"
-              onClick={() => setTab("milestone")}
-              className={`cursor-pointer rounded-full px-3.5 py-1.5 font-bold transition-colors ${
-                tab === "milestone"
-                  ? "bg-[#cc6441] text-white"
-                  : "text-[#786258] hover:text-[#3a2a24]"
-              }`}
-            >
-              Milestone KPSP
-            </button>
-            <button
-              type="button"
-              onClick={() => setTab("mpasi")}
-              className={`cursor-pointer rounded-full px-3.5 py-1.5 font-bold transition-colors ${
-                tab === "mpasi"
-                  ? "bg-[#cc6441] text-white"
-                  : "text-[#786258] hover:text-[#3a2a24]"
-              }`}
-            >
-              Panduan MPASI
-            </button>
-          </div>
+          <BabyMpasiScene className="h-32 w-32 sm:h-36 sm:w-36" />
         </div>
       </div>
 
@@ -204,9 +210,9 @@ export function TumbuhWorkspace() {
             </div>
 
             {hydrated && activeChild ? (
-              <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#f3f1ea]">
+              <div className="mt-3 h-3 w-full overflow-hidden rounded-full bg-[#f3ebe5]">
                 <div
-                  className="h-full rounded-full bg-[#b85637] transition-all"
+                  className="ro-progress-fill h-full rounded-full bg-[#d4623e] transition-all duration-500"
                   style={{ width: `${stagePct}%` }}
                 />
               </div>
@@ -320,35 +326,32 @@ export function TumbuhWorkspace() {
             })}
           </div>
 
-          {/* Daily Stimulation & Red Flags */}
-          <div className="grid gap-4 md:grid-cols-2">
-            <section className="rounded-xl border border-[#e5e3dc] bg-white p-5">
-              <h3 className="text-sm font-semibold text-stone-900">
+          {/* Daily Stimulation & Animated Baby Red Flags */}
+          <div className="space-y-4">
+            <section className="ro-card p-5">
+              <h3 className="text-sm font-extrabold text-[#362620]">
                 Ide Stimulasi Harian di Rumah
               </h3>
-              <ul className="mt-3 space-y-2 text-xs leading-relaxed text-stone-600">
+              <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#6d5950] sm:text-sm">
                 {currentStage.stimulations.map((tip) => (
-                  <li key={tip} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b85637]" />
+                  <li key={tip} className="flex items-start gap-2.5">
+                    <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#f4b740]" />
                     <span>{tip}</span>
                   </li>
                 ))}
               </ul>
             </section>
 
-            <section className="rounded-xl border border-[#f3d1ce] bg-[#fef3f2]/70 p-5">
-              <h3 className="text-sm font-semibold text-[#b42318]">
-                Tanda Bahaya (Red Flags) — Kapan Perlu Skrining Dokter
-              </h3>
-              <ul className="mt-3 space-y-2 text-xs leading-relaxed text-stone-700">
+            <WarningAlertBox title="Tanda Bahaya (Red Flags) — Segera Skrining ke Dokter Anak">
+              <ul className="space-y-1.5">
                 {currentStage.redFlags.map((flag) => (
                   <li key={flag} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b42318]" />
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#c42f42]" />
                     <span>{flag}</span>
                   </li>
                 ))}
               </ul>
-            </section>
+            </WarningAlertBox>
           </div>
         </div>
       ) : (

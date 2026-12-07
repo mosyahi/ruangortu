@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { FamilyHeartScene } from "@/components/AnimatedScenes";
 import { BackupControls } from "@/components/BackupControls";
 import { ChildProfileForm } from "@/components/ChildProfileForm";
 import { EditIcon, PlusIcon, TrashIcon } from "@/components/Icons";
@@ -45,35 +46,39 @@ export function ProfileManager() {
 
   return (
     <main className="animate-ro-fade-up mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 sm:py-10">
-      {/* Page Title */}
-      <div className="rounded-3xl border-[1.5px] border-[#f2e2d6] bg-gradient-to-r from-[#ffefe5] via-white to-[#fff8f3] p-5 sm:p-6">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div className="space-y-1">
-            <span className="inline-block rounded-full border border-[#f2d8c8] bg-white px-3 py-0.5 text-xs font-bold text-[#cc6441]">
+      {/* Page Title with Animated Family Scene */}
+      <div className="rounded-[2rem] border-2 border-[#f2dfd1] bg-gradient-to-br from-[#ffefe5] via-white to-[#fff9f4] p-5 sm:p-6">
+        <div className="flex flex-col-reverse items-center gap-4 sm:flex-row sm:justify-between">
+          <div className="space-y-2 text-center sm:text-left">
+            <span className="inline-block rounded-full border border-[#f2d8c8] bg-white px-3 py-0.5 text-xs font-extrabold text-[#d4623e]">
               Keluarga &amp; Privasi Lokal
             </span>
-            <h1 className="text-2xl font-extrabold tracking-tight text-[#3a2a24]">
+            <h1 className="text-2xl font-extrabold tracking-tight text-[#362620]">
               Profil Anak &amp; Backup Data
             </h1>
-            <p className="text-sm text-[#6d5950]">
+            <p className="max-w-xl text-sm text-[#6d5950]">
               Kelola satu atau beberapa profil anak. Profil yang dipilih aktif
               akan digunakan di Dashboard, KMS, Imunisasi, dan Milestone.
             </p>
+
+            {hydrated && store.children.length > 0 && !showAddForm && !editingChild && (
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditingId(null);
+                    setShowAddForm(true);
+                  }}
+                  className="ro-btn-primary inline-flex w-fit cursor-pointer items-center gap-1.5 px-4 py-2 text-sm font-extrabold"
+                >
+                  <PlusIcon className="h-4 w-4" />
+                  <span>Tambah Anak</span>
+                </button>
+              </div>
+            )}
           </div>
 
-          {hydrated && store.children.length > 0 && !showAddForm && !editingChild && (
-            <button
-              type="button"
-              onClick={() => {
-                setEditingId(null);
-                setShowAddForm(true);
-              }}
-              className="inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-full bg-[#cc6441] px-4 py-2 text-sm font-bold text-white shadow-xs transition-all hover:-translate-y-0.5 hover:bg-[#b45130]"
-            >
-              <PlusIcon className="h-4 w-4" />
-              <span>Tambah Anak</span>
-            </button>
-          )}
+          <FamilyHeartScene className="h-28 w-28 sm:h-32 sm:w-32" />
         </div>
       </div>
 

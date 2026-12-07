@@ -1,24 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fff8f3;
+  --background: #fff9f4;
   --surface: #ffffff;
-  --surface-soft: #fff2e8;
-  --foreground: #3a2a24;
-  --muted: #786258;
-  --border: #f2e2d6;
-  --accent: #cc6441;
-  --accent-brand: #d9724e;
-  --accent-hover: #b45130;
-  --accent-soft: #ffefe5;
-  --mint-bg: #ecf8f2;
-  --mint-ink: #247858;
-  --sky-bg: #eef6ff;
-  --sky-ink: #276ea8;
-  --butter-bg: #fff8e1;
-  --butter-ink: #9d6910;
-  --lavender-bg: #f4f0ff;
-  --lavender-ink: #6446a6;
+  --foreground: #362620;
+  --muted: #765f55;
+  --border: #f0dfd2;
+  --accent: #d4623e;
+  --accent-deep: #b84d2c;
+  --accent-soft: #ffede2;
 }
 
 @theme inline {
@@ -33,67 +23,260 @@ html {
 }
 
 body {
-  background: var(--background);
+  background-color: #fff9f4;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(255, 224, 200, 0.42) 0, transparent 34%),
+    radial-gradient(circle at 88% 12%, rgba(214, 245, 230, 0.42) 0, transparent 32%),
+    radial-gradient(circle at 80% 85%, rgba(226, 239, 255, 0.35) 0, transparent 34%);
+  background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-nunito), system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
   text-rendering: optimizeLegibility;
 }
 
-/* Soft playful card surface */
+/* Storybook elevated cards (100% distinct from flat paper layouts) */
 .ro-card {
   background: #ffffff;
-  border: 1.5px solid #f2e2d6;
-  border-radius: 1.25rem;
-  box-shadow: 0 6px 20px -12px rgba(180, 81, 48, 0.16);
+  border: 2px solid #f2e2d6;
+  border-radius: 1.5rem;
+  box-shadow: 0 8px 24px -14px rgba(180, 81, 48, 0.16);
 }
 
 .ro-card-interactive {
   background: #ffffff;
-  border: 1.5px solid #f2e2d6;
-  border-radius: 1.25rem;
-  box-shadow: 0 6px 20px -12px rgba(180, 81, 48, 0.16);
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 220ms ease,
-    box-shadow 220ms ease;
+  border: 2px solid #f2e2d6;
+  border-radius: 1.5rem;
+  box-shadow: 0 8px 24px -14px rgba(180, 81, 48, 0.16);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    box-shadow 240ms ease;
 }
 
 .ro-card-interactive:hover {
-  transform: translateY(-2px);
-  border-color: #e2a48c;
-  box-shadow: 0 12px 26px -14px rgba(180, 81, 48, 0.24);
+  transform: translateY(-4px) scale(1.008);
+  border-color: #e59f84;
+  box-shadow: 0 16px 32px -16px rgba(180, 81, 48, 0.28);
 }
 
-/* Gentle, ultra-light pure CSS animations */
+/* Tactile playful storybook buttons */
+.ro-btn-primary {
+  background: #d4623e;
+  color: #ffffff;
+  border-radius: 9999px;
+  border-bottom: 3px solid #a94323;
+  transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+  box-shadow: 0 6px 14px -8px rgba(180, 77, 44, 0.55);
+}
+
+.ro-btn-primary:hover {
+  background: #c25330;
+  transform: translateY(-1px);
+}
+
+.ro-btn-primary:active {
+  transform: translateY(1px);
+  border-bottom-width: 1px;
+}
+
+.ro-btn-soft {
+  background: #ffffff;
+  color: #4f3a31;
+  border: 2px solid #ecd6c7;
+  border-bottom-width: 3px;
+  border-radius: 9999px;
+  transition: transform 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.ro-btn-soft:hover {
+  border-color: #d4623e;
+  color: #d4623e;
+  transform: translateY(-1px);
+}
+
+/* Animated striped progress bar */
+.ro-progress-fill {
+  background-image: linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.22) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0.22) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 20px 20px;
+  animation: ro-stripes 1.6s linear infinite;
+}
+
+/* ===========================
+   GPU-Light Character Keyframes
+   =========================== */
+
+@keyframes ro-stripes {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 20px 0;
+  }
+}
+
+@keyframes ro-rock {
+  0%,
+  100% {
+    transform: rotate(-2.4deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(2.4deg) translateY(-3px);
+  }
+}
+
+@keyframes ro-baby-breathe {
+  0%,
+  100% {
+    transform: scale(1) translateY(0px);
+  }
+  50% {
+    transform: scale(1.025) translateY(-1.5px);
+  }
+}
+
+@keyframes ro-blink {
+  0%,
+  44%,
+  48%,
+  100% {
+    transform: scaleY(1);
+  }
+  46% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes ro-heart-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.7);
+  }
+  25% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px) scale(1.1);
+  }
+}
+
+@keyframes ro-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-16deg);
+  }
+  55% {
+    transform: rotate(12deg);
+  }
+  80% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes ro-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.85);
+  }
+  40% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px) scale(1.08);
+  }
+}
+
+@keyframes ro-scale-bob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  45% {
+    transform: translateY(3px);
+  }
+  70% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes ro-alert-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+}
+
+@keyframes ro-alert-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes ro-mercury {
+  0%,
+  100% {
+    transform: scaleY(0.72);
+  }
+  50% {
+    transform: scaleY(1.05);
+  }
+}
+
 @keyframes ro-float {
   0%,
   100% {
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translateY(-7px);
   }
 }
 
-@keyframes ro-float-slow {
+@keyframes ro-cloud-drift {
   0%,
   100% {
-    transform: translateY(0px) translateX(0px);
+    transform: translateX(0px) translateY(0px);
   }
   50% {
-    transform: translateY(-5px) translateX(4px);
+    transform: translateX(10px) translateY(-4px);
   }
 }
 
 @keyframes ro-twinkle {
   0%,
   100% {
-    opacity: 0.45;
-    transform: scale(0.92) rotate(0deg);
+    opacity: 0.4;
+    transform: scale(0.85) rotate(0deg);
   }
   50% {
     opacity: 1;
-    transform: scale(1.12) rotate(10deg);
+    transform: scale(1.18) rotate(14deg);
   }
 }
 
@@ -103,17 +286,29 @@ body {
     transform: rotate(0deg);
   }
   25% {
-    transform: rotate(-6deg);
+    transform: rotate(-8deg);
   }
   75% {
-    transform: rotate(6deg);
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes ro-pop {
+  0% {
+    transform: scale(0.82);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
   }
 }
 
 @keyframes ro-fade-up {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -121,40 +316,92 @@ body {
   }
 }
 
-@keyframes ro-pulse-dot {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.35);
-    opacity: 0.65;
-  }
+.animate-ro-rock {
+  transform-origin: center bottom;
+  animation: ro-rock 3.6s ease-in-out infinite;
+}
+
+.animate-ro-breathe {
+  transform-origin: center center;
+  animation: ro-baby-breathe 2.8s ease-in-out infinite;
+}
+
+.animate-ro-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ro-blink 4.2s ease-in-out infinite;
+}
+
+.animate-ro-heart {
+  animation: ro-heart-rise 2.9s ease-out infinite;
+}
+
+.animate-ro-heart-delayed {
+  animation: ro-heart-rise 3.3s ease-out 1.2s infinite;
+}
+
+.animate-ro-wave {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: ro-wave 2.4s ease-in-out infinite;
+}
+
+.animate-ro-steam {
+  animation: ro-steam 2.4s ease-out infinite;
+}
+
+.animate-ro-steam-delayed {
+  animation: ro-steam 2.4s ease-out 0.9s infinite;
+}
+
+.animate-ro-scale-bob {
+  animation: ro-scale-bob 3s ease-in-out infinite;
+}
+
+.animate-ro-alert-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ro-alert-pulse 1.5s ease-in-out infinite;
+}
+
+.animate-ro-alert-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ro-alert-ring 1.8s ease-out infinite;
+}
+
+.animate-ro-mercury {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: ro-mercury 1.8s ease-in-out infinite;
 }
 
 .animate-ro-float {
-  animation: ro-float 3.8s ease-in-out infinite;
+  animation: ro-float 3.6s ease-in-out infinite;
 }
 
-.animate-ro-float-slow {
-  animation: ro-float-slow 5.4s ease-in-out infinite;
+.animate-ro-cloud {
+  animation: ro-cloud-drift 6.5s ease-in-out infinite;
 }
 
 .animate-ro-twinkle {
-  animation: ro-twinkle 3.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ro-twinkle 2.8s ease-in-out infinite;
 }
 
 .animate-ro-twinkle-delayed {
-  animation: ro-twinkle 3.6s ease-in-out 1.1s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ro-twinkle 3.2s ease-in-out 1s infinite;
+}
+
+.animate-ro-pop {
+  animation: ro-pop 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .animate-ro-fade-up {
-  animation: ro-fade-up 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.animate-ro-pulse-dot {
-  animation: ro-pulse-dot 2s ease-in-out infinite;
+  animation: ro-fade-up 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .hover-wiggle:hover {
@@ -162,12 +409,25 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .animate-ro-rock,
+  .animate-ro-breathe,
+  .animate-ro-blink,
+  .animate-ro-heart,
+  .animate-ro-heart-delayed,
+  .animate-ro-wave,
+  .animate-ro-steam,
+  .animate-ro-steam-delayed,
+  .animate-ro-scale-bob,
+  .animate-ro-alert-pulse,
+  .animate-ro-alert-ring,
+  .animate-ro-mercury,
   .animate-ro-float,
-  .animate-ro-float-slow,
+  .animate-ro-cloud,
   .animate-ro-twinkle,
   .animate-ro-twinkle-delayed,
+  .animate-ro-pop,
   .animate-ro-fade-up,
-  .animate-ro-pulse-dot,
+  .ro-progress-fill,
   .hover-wiggle:hover {
     animation: none !important;
   }
@@ -180,6 +440,7 @@ body {
 @media print {
   body {
     background: #ffffff !important;
+    background-image: none !important;
     color: #000000 !important;
   }
 

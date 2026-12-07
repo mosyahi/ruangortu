@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
+import { WarningAlertBox } from "@/components/WarningAlertBox";
 import { PARENTING_ARTICLES } from "@/data/parenting";
 import { getSiteUrl, SITE_NAME } from "@/lib/site";
 
@@ -147,15 +148,10 @@ export default async function PustakaArticlePage({
           ))}
         </div>
 
-        {/* When to Consult */}
-        <section className="rounded-xl border border-[#f3d1ce] bg-[#fef3f2] p-4 text-sm">
-          <h2 className="font-semibold text-[#b42318]">
-            Kapan Perlu Konsultasi ke Dokter / Profesional
-          </h2>
-          <p className="mt-1.5 text-xs leading-relaxed text-stone-700 sm:text-sm">
-            {article.whenToConsult}
-          </p>
-        </section>
+        {/* When to Consult with Animated Alert Baby */}
+        <WarningAlertBox title="Tanda Bahaya — Kapan Perlu ke Dokter / IGD">
+          <p>{article.whenToConsult}</p>
+        </WarningAlertBox>
 
         {/* Sources */}
         <footer className="border-t border-[#f0eee8] pt-4 text-xs text-stone-500">

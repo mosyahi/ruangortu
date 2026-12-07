@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { ParentReadingScene } from "@/components/AnimatedScenes";
 import { ArrowRightIcon } from "@/components/Icons";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
+import { WarningAlertBox } from "@/components/WarningAlertBox";
 import {
   PARENTING_ARTICLES,
   PARENTING_CASE_STUDIES,
@@ -81,28 +83,31 @@ export function PustakaWorkspace() {
 
   return (
     <main className="animate-ro-fade-up mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
-      {/* Header */}
-      <div className="rounded-3xl border-[1.5px] border-[#e2d8f8] bg-gradient-to-r from-[#f4f0ff] via-white to-[#fff8f3] p-5 sm:p-6">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div className="space-y-1">
-            <span className="inline-block rounded-full border border-[#dfd5f7] bg-white px-3 py-0.5 text-xs font-bold text-[#6446a6]">
+      {/* Header with Animated Parent & Child Reading Scene */}
+      <div className="rounded-[2rem] border-2 border-[#dfd5f7] bg-gradient-to-br from-[#f3eeff] via-white to-[#fff9f4] p-5 sm:p-6">
+        <div className="flex flex-col-reverse items-center gap-4 sm:flex-row sm:justify-between">
+          <div className="space-y-2 text-center sm:text-left">
+            <span className="inline-block rounded-full border border-[#dfd5f7] bg-white px-3 py-0.5 text-xs font-extrabold text-[#6446a6]">
               Belajar Bareng Orang Tua
             </span>
-            <h1 className="text-2xl font-extrabold tracking-tight text-[#3a2a24]">
+            <h1 className="text-2xl font-extrabold tracking-tight text-[#362620]">
               Pustaka Parenting, Contoh Kasus &amp; Mitos
             </h1>
-            <p className="text-sm text-[#6d5950]">
+            <p className="max-w-xl text-sm text-[#6d5950]">
               Informasi tenang, ringkas, dan terverifikasi berdasarkan pedoman
               IDAI, Kemenkes RI, dan WHO.
             </p>
+            <div className="pt-1">
+              <Link
+                href="/darurat"
+                className="inline-flex w-fit items-center rounded-full border-2 border-[#f7cad1] bg-[#fff0f2] px-3.5 py-1.5 text-xs font-extrabold text-[#c42f42] transition-colors hover:border-[#c42f42]"
+              >
+                Butuh Pertolongan Pertama? Buka Darurat →
+              </Link>
+            </div>
           </div>
 
-          <Link
-            href="/darurat"
-            className="inline-flex w-fit items-center rounded-full border border-[#f7cfd5] bg-[#fff0f2] px-3.5 py-1.5 text-xs font-bold text-[#c93b4e] transition-colors hover:border-[#c93b4e]"
-          >
-            Butuh Pertolongan Pertama? Buka Darurat →
-          </Link>
+          <ParentReadingScene className="h-32 w-32 sm:h-36 sm:w-36" />
         </div>
       </div>
 
@@ -220,16 +225,13 @@ export function PustakaWorkspace() {
                         </div>
                       </div>
 
-                      <div className="rounded-lg border border-[#f3d1ce] bg-[#fef3f2] p-3.5">
-                        <p className="font-semibold text-[#b42318]">
-                          Tanda Bahaya — Kapan Harus ke IGD / Dokter
-                        </p>
-                        <ul className="mt-1.5 list-disc space-y-1 pl-4 leading-relaxed text-stone-700">
+                      <WarningAlertBox title="Tanda Bahaya — Kapan Harus ke IGD / Dokter">
+                        <ul className="list-disc space-y-1 pl-4">
                           {cs.igdFlags.map((flag) => (
                             <li key={flag}>{flag}</li>
                           ))}
                         </ul>
-                      </div>
+                      </WarningAlertBox>
 
                       <p className="text-[11px] text-stone-500">
                         Rujukan: {cs.sources.join(", ")}
