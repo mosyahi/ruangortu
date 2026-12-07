@@ -16,10 +16,12 @@ import {
 } from "@/components/Icons";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import {
+  calculateAgeInMonthsAt,
   calculateChildAge,
   formatDateId,
   getAgePhaseInfo,
 } from "@/lib/age";
+import { evaluateGrowth } from "@/lib/anthropometry";
 import {
   addChildProfile,
   seedDemoProfiles,
@@ -184,6 +186,19 @@ export function HomeDashboard() {
     .filter((rec) => rec.childId === activeChild.id)
     .sort((a, b) => b.date.localeCompare(a.date));
   const latestGrowth = childGrowthRecords[0];
+  const latestGrowthAge = latestGrowth
+    ? calculateAgeInMonthsAt(activeChild.birthDate, latestGrowth.date)
+    : null;
+  const latestEval =
+    latestGrowth && latestGrowthAge !== null && latestGrowthAge <= 60
+      ? evaluateGrowth({
+          gender: activeChild.gender,
+          ageMonths: latestGrowthAge,
+          weightKg: latestGrowth.weightKg,
+          heightCm: latestGrowth.heightCm,
+          headCm: latestGrowth.headCm,
+        })
+      : null;
 
   const birthSummary: string[] = [];
   if (activeChild.birthWeightKg)
@@ -300,7 +315,13 @@ export function HomeDashboard() {
             </p>
             <p className="text-xs leading-relaxed text-stone-500">
               {latestGrowth
-                ? `Tercatat ${formatDateId(latestGrowth.date)}. Pantau kurva Z-Score Kemenkes/WHO.`
+                ? `${
+                    latestEval?.bbpb
+                      ? `${latestEval.bbpb.category} · `
+                      : latestEval?.bbu
+                        ? `${latestEval.bbu.category} · `
+                        : ""
+                  }Tercatat ${formatDateId(latestGrowth.date)}.`
                 : "Hitung status gizi BB/U, TB/U (stunting), BB/TB, dan LK/U di halaman KMS."}
             </p>
           </div>

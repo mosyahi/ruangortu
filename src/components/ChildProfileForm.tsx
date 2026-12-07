@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { getTodayIso } from "@/lib/age";
 import type { ChildProfile, ChildProfileInput, Gender } from "@/types/child";
+
+const emptySubscribe = () => () => {};
 
 interface ChildProfileFormProps {
   initial?: ChildProfile | null;
@@ -32,7 +34,12 @@ export function ChildProfileForm({
   const [notes, setNotes] = useState(initial?.notes ?? "");
   const [error, setError] = useState<string | null>(null);
 
-  const todayIso = getTodayIso();
+  const hydrated = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const todayIso = hydrated ? getTodayIso() : "";
 
   function parseOptionalPositive(value: string): number | undefined {
     const trimmed = value.trim().replace(",", ".");

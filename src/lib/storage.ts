@@ -2,6 +2,7 @@ import type {
   ChildProfile,
   ChildProfileInput,
   Gender,
+  GrowthMeasurement,
   RuangOrtuBackupFile,
   RuangOrtuStore,
 } from "@/types/child";
@@ -243,6 +244,44 @@ export function setActiveChildId(childId: string): void {
   writeStore({ ...store, activeChildId: childId });
 }
 
+export function addGrowthMeasurement(input: {
+  childId: string;
+  date: string;
+  weightKg: number;
+  heightCm?: number;
+  headCm?: number;
+  note?: string;
+}): GrowthMeasurement {
+  const store = readCurrentStore();
+  const record: GrowthMeasurement = {
+    id: generateId(),
+    childId: input.childId,
+    date: input.date,
+    weightKg: Math.round(input.weightKg * 100) / 100,
+    heightCm: sanitizeNumber(input.heightCm),
+    headCm: sanitizeNumber(input.headCm),
+    note: input.note?.trim() ? input.note.trim() : undefined,
+  };
+
+  const filtered = store.growthRecords.filter(
+    (item) => !(item.childId === input.childId && item.date === input.date)
+  );
+  const growthRecords = [...filtered, record].sort((a, b) =>
+    a.date.localeCompare(b.date)
+  );
+
+  writeStore({ ...store, growthRecords });
+  return record;
+}
+
+export function deleteGrowthMeasurement(recordId: string): void {
+  const store = readCurrentStore();
+  writeStore({
+    ...store,
+    growthRecords: store.growthRecords.filter((item) => item.id !== recordId),
+  });
+}
+
 function monthsAgoIso(monthsAgo: number, extraDays = 0): string {
   const d = new Date();
   d.setMonth(d.getMonth() - monthsAgo);
@@ -281,11 +320,99 @@ export function seedDemoProfiles(): void {
     updatedAt: nowIso,
   };
 
+  const demoGrowthRecords: GrowthMeasurement[] = [
+    {
+      id: "demo-g-arka-2",
+      childId: arka.id,
+      date: monthsAgoIso(8, 10),
+      weightKg: 5.4,
+      heightCm: 58.1,
+      headCm: 39.0,
+      note: "Posyandu rutin 2 bulan",
+    },
+    {
+      id: "demo-g-arka-4",
+      childId: arka.id,
+      date: monthsAgoIso(6, 10),
+      weightKg: 6.9,
+      heightCm: 63.5,
+      headCm: 41.5,
+      note: "Posyandu 4 bulan",
+    },
+    {
+      id: "demo-g-arka-6",
+      childId: arka.id,
+      date: monthsAgoIso(4, 8),
+      weightKg: 7.8,
+      heightCm: 67.4,
+      headCm: 43.2,
+      note: "Mulai MPASI 6 bulan",
+    },
+    {
+      id: "demo-g-arka-8",
+      childId: arka.id,
+      date: monthsAgoIso(2, 6),
+      weightKg: 8.4,
+      heightCm: 70.4,
+      headCm: 44.5,
+    },
+    {
+      id: "demo-g-arka-10",
+      childId: arka.id,
+      date: monthsAgoIso(0, 4),
+      weightKg: 9.0,
+      heightCm: 73.1,
+      headCm: 45.4,
+      note: "Timbang bulanan Posyandu",
+    },
+    {
+      id: "demo-g-nadia-6",
+      childId: nadia.id,
+      date: monthsAgoIso(22, 4),
+      weightKg: 7.2,
+      heightCm: 65.5,
+      headCm: 42.1,
+    },
+    {
+      id: "demo-g-nadia-12",
+      childId: nadia.id,
+      date: monthsAgoIso(16, 4),
+      weightKg: 8.9,
+      heightCm: 74.0,
+      headCm: 44.8,
+    },
+    {
+      id: "demo-g-nadia-18",
+      childId: nadia.id,
+      date: monthsAgoIso(10, 4),
+      weightKg: 10.2,
+      heightCm: 80.6,
+      headCm: 46.2,
+    },
+    {
+      id: "demo-g-nadia-24",
+      childId: nadia.id,
+      date: monthsAgoIso(4, 3),
+      weightKg: 11.4,
+      heightCm: 85.8,
+      headCm: 47.2,
+    },
+    {
+      id: "demo-g-nadia-28",
+      childId: nadia.id,
+      date: monthsAgoIso(0, 3),
+      weightKg: 12.1,
+      heightCm: 88.9,
+      headCm: 47.8,
+      note: "Kontrol rutin balita",
+    },
+  ];
+
   writeStore({
     version: 1,
     activeChildId: arka.id,
     children: [arka, nadia],
-    growthRecords: [],
+    growthRecords: demoGrowthRecords,
     immunizations: {},
     milestones: {},
   });
