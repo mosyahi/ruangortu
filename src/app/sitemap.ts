@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/tumbuh`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${siteUrl}/pustaka`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteUrl}/darurat`, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${siteUrl}/panduan`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/profil`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${siteUrl}/cetak`, changeFrequency: "monthly", priority: 0.5 },
   ];

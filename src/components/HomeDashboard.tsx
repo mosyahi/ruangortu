@@ -97,6 +97,12 @@ export function HomeDashboard() {
                 >
                   Coba Contoh Dashboard
                 </button>
+                <Link
+                  href="/panduan"
+                  className="px-2 py-1 text-xs font-extrabold text-[#765f55] underline decoration-[#e6cfc0] underline-offset-4 hover:text-[#d4623e]"
+                >
+                  Panduan &amp; FAQ →
+                </Link>
               </div>
             </div>
 

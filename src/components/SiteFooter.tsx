@@ -75,6 +75,14 @@ export function SiteFooter() {
                   Kartu Pertolongan Pertama
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/panduan"
+                  className="hover:text-[#d4623e] hover:underline"
+                >
+                  Panduan Cara Pakai &amp; FAQ
+                </Link>
+              </li>
             </ul>
           </div>
         </div>

@@ -59,7 +59,7 @@ export const IMMUNIZATION_SCHEDULE: readonly VaccineScheduleItem[] = [
     protectsAgainst:
       "Difteri, Pertusis (batuk rejan), Tetanus, Hepatitis B, Hib, Polio, Pneumonia (PCV), dan Diare berat (Rotavirus)",
     benefit:
-      "Paket perlindungan dasar utama yang mencegah infeksi saluran napas berat, radang otak, dan diare dehidrasi pada bayi.",
+      "Paket perlindungan dasar utama Program Pemerintah (Posyandu) yang mencegah infeksi saluran napas berat, radang otak, dan diare dehidrasi pada bayi. Catatan: di klinik swasta (IDAI), PCV/Rotavirus kadang diberikan pada jadwal 2, 4, dan 6 bulan tergantung merek vaksin.",
     normalKipi:
       "Demam ringan–sedang (37,5–38,5°C), bayi agak rewel, dan nyeri lokal di paha selama 1–2 hari.",
     warningKipi:
@@ -158,12 +158,12 @@ export const IMMUNIZATION_SCHEDULE: readonly VaccineScheduleItem[] = [
     id: "je",
     name: "Japanese Encephalitis (JE)",
     shortName: "JE",
-    ageLabel: "Usia 9–10 bulan",
-    recommendedMonth: 10,
+    ageLabel: "Usia 9 bulan (daerah endemis)",
+    recommendedMonth: 9,
     program: "pemerintah",
     protectsAgainst: "Radang otak akibat virus Japanese Encephalitis (nyamuk Culex)",
     benefit:
-      "Program pemerintah gratis di daerah endemis (seperti Bali/Kalbar) dan direkomendasikan IDAI untuk daerah endemis/sering bepergian.",
+      "Program pemerintah gratis di daerah endemis (seperti Bali, Kalimantan Barat, Sulawesi Utara/daerah prioritas Kemenkes) dan direkomendasikan IDAI bila tinggal atau sering bepergian ke wilayah endemis.",
     normalKipi:
       "Nyeri ringan lokal atau demam ringan sementara.",
     warningKipi:
