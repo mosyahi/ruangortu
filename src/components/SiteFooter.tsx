@@ -4,7 +4,7 @@ import { AUTHOR_NAME, AUTHOR_URL, REPO_URL, SITE_NAME } from "@/lib/site";
 
 export function SiteFooter() {
   return (
-    <footer className="no-print mt-16 border-t border-[#e5e3dc] bg-white">
+    <footer className="no-print mt-16 border-t border-[#e5e3dc] bg-white pb-16 md:pb-0">
       <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
         <div className="grid gap-8 sm:grid-cols-3">
           <div className="space-y-2.5 sm:col-span-2">
@@ -29,7 +29,7 @@ export function SiteFooter() {
             <ul className="space-y-1.5 text-stone-600">
               <li>
                 <Link
-                  href="/#fitur-utama"
+                  href="/kms"
                   className="hover:text-[#b85637] hover:underline"
                 >
                   Kalkulator Gizi &amp; KMS Digital
@@ -37,7 +37,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
-                  href="/#fitur-utama"
+                  href="/imunisasi"
                   className="hover:text-[#b85637] hover:underline"
                 >
                   Jadwal Imunisasi (IDAI &amp; Posyandu)
@@ -45,7 +45,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
-                  href="/#fitur-utama"
+                  href="/tumbuh"
                   className="hover:text-[#b85637] hover:underline"
                 >
                   Milestone KPSP &amp; Panduan MPASI
@@ -53,7 +53,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
-                  href="/#fitur-utama"
+                  href="/pustaka"
                   className="hover:text-[#b85637] hover:underline"
                 >
                   Pustaka Parenting &amp; Contoh Kasus
@@ -61,7 +61,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
-                  href="/#fitur-utama"
+                  href="/darurat"
                   className="hover:text-[#b85637] hover:underline"
                 >
                   Kartu Pertolongan Pertama
