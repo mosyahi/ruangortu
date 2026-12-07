@@ -308,6 +308,25 @@ export function saveImmunizationRecord(
   });
 }
 
+export function toggleMilestoneItem(
+  childId: string,
+  milestoneId: string
+): void {
+  const store = readCurrentStore();
+  const childMap = store.milestones[childId] ?? {};
+  const nextVal = !childMap[milestoneId];
+  writeStore({
+    ...store,
+    milestones: {
+      ...store.milestones,
+      [childId]: {
+        ...childMap,
+        [milestoneId]: nextVal,
+      },
+    },
+  });
+}
+
 function monthsAgoIso(monthsAgo: number, extraDays = 0): string {
   const d = new Date();
   d.setMonth(d.getMonth() - monthsAgo);
@@ -470,7 +489,24 @@ export function seedDemoProfiles(): void {
         hepa1: { done: true, location: "Klinik Anak" },
       },
     },
-    milestones: {},
+    milestones: {
+      [arka.id]: {
+        "m912-1": true,
+        "m912-3": true,
+        "m912-4": true,
+        "m912-5": true,
+        "m912-6": true,
+        "m912-7": true,
+      },
+      [nadia.id]: {
+        "m2436-1": true,
+        "m2436-3": true,
+        "m2436-4": true,
+        "m2436-5": true,
+        "m2436-6": true,
+        "m2436-7": true,
+      },
+    },
   });
 }
 

@@ -16,6 +16,7 @@ import {
 } from "@/components/Icons";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { IMMUNIZATION_SCHEDULE } from "@/data/immunizations";
+import { getMilestoneStageForAge } from "@/data/milestones";
 import {
   calculateAgeInMonthsAt,
   calculateChildAge,
@@ -222,6 +223,12 @@ export function HomeDashboard() {
     IMMUNIZATION_SCHEDULE.find((v) => !childVaccines[v.id]?.done) ??
     null;
 
+  const currentMilestoneStage = getMilestoneStageForAge(age.totalMonths);
+  const childMilestoneMap = store.milestones[activeChild.id] ?? {};
+  const milestoneDoneCount = currentMilestoneStage.items.filter(
+    (item) => childMilestoneMap[item.id]
+  ).length;
+
   return (
     <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
       {/* Multi-child quick switcher */}
@@ -384,10 +391,11 @@ export function HomeDashboard() {
               <ArrowRightIcon className="h-4 w-4 text-stone-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#b85637]" />
             </div>
             <p className="text-sm font-semibold text-stone-900">
-              {phase.nutritionLabel}
+              {milestoneDoneCount}/{currentMilestoneStage.items.length}{" "}
+              Milestone ({currentMilestoneStage.shortLabel})
             </p>
             <p className="text-xs leading-relaxed text-stone-500">
-              {phase.milestoneHint}
+              {phase.nutritionLabel} · {phase.milestoneHint}
             </p>
           </div>
         </Link>
