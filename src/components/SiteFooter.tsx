@@ -29,6 +29,14 @@ export function SiteFooter() {
             <ul className="space-y-1.5 text-[#6d5950]">
               <li>
                 <Link
+                  href="/alat"
+                  className="hover:text-[#d4623e] hover:underline"
+                >
+                  Alat Pintar (Takaran Obat, Cek Gejala &amp; MPASI)
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/kms"
                   className="hover:text-[#d4623e] hover:underline"
                 >

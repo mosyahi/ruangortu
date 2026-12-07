@@ -13,6 +13,7 @@ import {
 import { BackupControls } from "@/components/BackupControls";
 import { ChildProfileForm } from "@/components/ChildProfileForm";
 import { ArrowRightIcon, PlusIcon, RuangOrtuLogo } from "@/components/Icons";
+import { InstantToolsHub } from "@/components/InstantToolsHub";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { IMMUNIZATION_SCHEDULE } from "@/data/immunizations";
 import { getMilestoneStageForAge } from "@/data/milestones";
@@ -120,6 +121,9 @@ export function HomeDashboard() {
             />
           </section>
         )}
+
+        {/* Instant Wow Factor: Live Interactive Tools right on Homepage */}
+        <InstantToolsHub initialTab="dose" />
 
         {/* Animated Module Showcase Cards */}
         <section className="space-y-4">
@@ -492,6 +496,9 @@ export function HomeDashboard() {
           <ArrowRightIcon className="h-3.5 w-3.5" />
         </span>
       </Link>
+
+      {/* Live Interactive Smart Tools Hub */}
+      <InstantToolsHub initialTab="dose" />
 
       {/* Age-tailored Monthly Focus */}
       <section className="ro-card p-5 sm:p-6">

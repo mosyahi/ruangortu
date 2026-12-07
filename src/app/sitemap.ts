@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: siteUrl, changeFrequency: "weekly", priority: 1 },
+    { url: `${siteUrl}/alat`, changeFrequency: "monthly", priority: 0.95 },
     { url: `${siteUrl}/kms`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${siteUrl}/imunisasi`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${siteUrl}/tumbuh`, changeFrequency: "monthly", priority: 0.9 },
