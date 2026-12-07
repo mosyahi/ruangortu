@@ -101,6 +101,9 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: ["/og-image.png"],
   },
+  verification: {
+    google: "qutjlk4KQG5MpHOMmePJ50xRx3O0G-jmyYihtMNr-_8",
+  },
 };
 
 const SITE_JSON_LD = {
