@@ -3,6 +3,7 @@ import type {
   ChildProfileInput,
   Gender,
   GrowthMeasurement,
+  ImmunizationRecord,
   RuangOrtuBackupFile,
   RuangOrtuStore,
 } from "@/types/child";
@@ -282,6 +283,31 @@ export function deleteGrowthMeasurement(recordId: string): void {
   });
 }
 
+export function saveImmunizationRecord(
+  childId: string,
+  vaccineId: string,
+  patch: Partial<ImmunizationRecord>
+): void {
+  const store = readCurrentStore();
+  const childMap = store.immunizations[childId] ?? {};
+  const existing = childMap[vaccineId] ?? { done: false };
+  const nextEntry: ImmunizationRecord = {
+    ...existing,
+    ...patch,
+  };
+
+  writeStore({
+    ...store,
+    immunizations: {
+      ...store.immunizations,
+      [childId]: {
+        ...childMap,
+        [vaccineId]: nextEntry,
+      },
+    },
+  });
+}
+
 function monthsAgoIso(monthsAgo: number, extraDays = 0): string {
   const d = new Date();
   d.setMonth(d.getMonth() - monthsAgo);
@@ -413,7 +439,37 @@ export function seedDemoProfiles(): void {
     activeChildId: arka.id,
     children: [arka, nadia],
     growthRecords: demoGrowthRecords,
-    immunizations: {},
+    immunizations: {
+      [arka.id]: {
+        hb0: { done: true, date: arka.birthDate, location: "RSIA" },
+        "bcg-opv1": { done: true, date: monthsAgoIso(9, 10), location: "Posyandu Melati" },
+        "dpt1-pcv1-rv1": {
+          done: true,
+          date: monthsAgoIso(8, 10),
+          location: "Posyandu Melati",
+          kipiNote: "Demam ringan 37,8°C malam hari, reda keesokan pagi",
+        },
+        "dpt2-pcv2-rv2": { done: true, date: monthsAgoIso(7, 9), location: "Puskesmas" },
+        "dpt3-ipv1-rv3": { done: true, date: monthsAgoIso(6, 8), location: "Posyandu Melati" },
+        "mr1-ipv2": { done: true, date: monthsAgoIso(1, 5), location: "Posyandu Melati" },
+      },
+      [nadia.id]: {
+        hb0: { done: true, date: nadia.birthDate, location: "RS Bersalin" },
+        "bcg-opv1": { done: true, location: "Posyandu" },
+        "dpt1-pcv1-rv1": { done: true, location: "Posyandu" },
+        "dpt2-pcv2-rv2": { done: true, location: "Posyandu" },
+        "dpt3-ipv1-rv3": { done: true, location: "Posyandu" },
+        "mr1-ipv2": { done: true, location: "Posyandu" },
+        pcv3: { done: true, location: "Puskesmas" },
+        "dpt4-mr2": {
+          done: true,
+          date: monthsAgoIso(10, 2),
+          location: "Posyandu",
+          kipiNote: "Bengkak ringan di lengan, membaik 2 hari",
+        },
+        hepa1: { done: true, location: "Klinik Anak" },
+      },
+    },
     milestones: {},
   });
 }
