@@ -80,25 +80,30 @@ export function PustakaWorkspace() {
   }
 
   return (
-    <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
+    <main className="animate-ro-fade-up mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
       {/* Header */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-stone-900">
-            Pustaka Parenting, Contoh Kasus &amp; Mitos
-          </h1>
-          <p className="text-sm text-stone-600">
-            Informasi tenang, ringkas, dan terverifikasi berdasarkan pedoman
-            IDAI, Kemenkes RI, dan WHO.
-          </p>
-        </div>
+      <div className="rounded-3xl border-[1.5px] border-[#e2d8f8] bg-gradient-to-r from-[#f4f0ff] via-white to-[#fff8f3] p-5 sm:p-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="space-y-1">
+            <span className="inline-block rounded-full border border-[#dfd5f7] bg-white px-3 py-0.5 text-xs font-bold text-[#6446a6]">
+              Belajar Bareng Orang Tua
+            </span>
+            <h1 className="text-2xl font-extrabold tracking-tight text-[#3a2a24]">
+              Pustaka Parenting, Contoh Kasus &amp; Mitos
+            </h1>
+            <p className="text-sm text-[#6d5950]">
+              Informasi tenang, ringkas, dan terverifikasi berdasarkan pedoman
+              IDAI, Kemenkes RI, dan WHO.
+            </p>
+          </div>
 
-        <Link
-          href="/darurat"
-          className="inline-flex w-fit items-center rounded-lg border border-[#f3d1ce] bg-[#fef3f2] px-3 py-1.5 text-xs font-medium text-[#b42318] transition-colors hover:border-[#b42318]"
-        >
-          Butuh Pertolongan Pertama? Buka Darurat →
-        </Link>
+          <Link
+            href="/darurat"
+            className="inline-flex w-fit items-center rounded-full border border-[#f7cfd5] bg-[#fff0f2] px-3.5 py-1.5 text-xs font-bold text-[#c93b4e] transition-colors hover:border-[#c93b4e]"
+          >
+            Butuh Pertolongan Pertama? Buka Darurat →
+          </Link>
+        </div>
       </div>
 
       {/* Tabs + Search */}
@@ -151,7 +156,7 @@ export function PustakaWorkspace() {
               return (
                 <article
                   key={cs.id}
-                  className="rounded-xl border border-[#e5e3dc] bg-white p-5"
+                  className="ro-card p-5"
                 >
                   <button
                     type="button"
@@ -279,7 +284,7 @@ export function PustakaWorkspace() {
                 <Link
                   key={article.slug}
                   href={`/pustaka/${article.slug}`}
-                  className="group flex flex-col justify-between rounded-xl border border-[#e5e3dc] bg-white p-5 transition-colors hover:border-[#b85637]"
+                  className="ro-card-interactive group flex flex-col justify-between p-5"
                 >
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
@@ -329,7 +334,7 @@ export function PustakaWorkspace() {
               return (
                 <article
                   key={item.id}
-                  className="rounded-xl border border-[#e5e3dc] bg-white p-5"
+                  className="ro-card p-5"
                 >
                   <button
                     type="button"

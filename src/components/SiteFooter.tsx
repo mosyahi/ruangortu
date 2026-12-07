@@ -4,33 +4,33 @@ import { AUTHOR_NAME, AUTHOR_URL, REPO_URL, SITE_NAME } from "@/lib/site";
 
 export function SiteFooter() {
   return (
-    <footer className="no-print mt-16 border-t border-[#e5e3dc] bg-white pb-16 md:pb-0">
+    <footer className="no-print mt-16 border-t border-[#f2e2d6] bg-white pb-20 md:pb-0">
       <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
         <div className="grid gap-8 sm:grid-cols-3">
           <div className="space-y-2.5 sm:col-span-2">
-            <div className="flex items-center gap-2 font-semibold text-stone-900">
+            <div className="flex items-center gap-2 font-bold text-[#3a2a24]">
               <RuangOrtuLogo size={24} className="h-6 w-6" />
               <span>{SITE_NAME}</span>
             </div>
-            <p className="max-w-xl text-sm leading-relaxed text-stone-600">
+            <p className="max-w-xl text-sm leading-relaxed text-[#6d5950]">
               Pendamping tumbuh kembang anak, Buku KIA digital, dan pustaka
               parenting independen untuk orang tua Indonesia berdasarkan acuan
               Kemenkes RI, IDAI, dan WHO. RuangOrtu bersifat edukatif, bukan
               pengganti konsultasi dokter, dan tidak memungut biaya apa pun.
             </p>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-[#8d766c]">
               Data profil dan catatan anak disimpan langsung di browser
               perangkat ini (localStorage) tanpa perlu login.
             </p>
           </div>
 
           <div className="space-y-2 text-sm">
-            <p className="font-medium text-stone-900">Menu Utama</p>
-            <ul className="space-y-1.5 text-stone-600">
+            <p className="font-bold text-[#3a2a24]">Menu Utama</p>
+            <ul className="space-y-1.5 text-[#6d5950]">
               <li>
                 <Link
                   href="/kms"
-                  className="hover:text-[#b85637] hover:underline"
+                  className="hover:text-[#cc6441] hover:underline"
                 >
                   Kalkulator Gizi &amp; KMS Digital
                 </Link>
@@ -38,7 +38,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/imunisasi"
-                  className="hover:text-[#b85637] hover:underline"
+                  className="hover:text-[#cc6441] hover:underline"
                 >
                   Jadwal Imunisasi (IDAI &amp; Posyandu)
                 </Link>
@@ -46,7 +46,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/tumbuh"
-                  className="hover:text-[#b85637] hover:underline"
+                  className="hover:text-[#cc6441] hover:underline"
                 >
                   Milestone KPSP &amp; Panduan MPASI
                 </Link>
@@ -54,7 +54,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/pustaka"
-                  className="hover:text-[#b85637] hover:underline"
+                  className="hover:text-[#cc6441] hover:underline"
                 >
                   Pustaka Parenting &amp; Contoh Kasus
                 </Link>
@@ -62,7 +62,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/darurat"
-                  className="hover:text-[#b85637] hover:underline"
+                  className="hover:text-[#cc6441] hover:underline"
                 >
                   Kartu Pertolongan Pertama
                 </Link>
@@ -71,14 +71,14 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-3 border-t border-[#f0eee8] pt-6 text-xs text-stone-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-[#f7ece4] pt-6 text-xs text-[#8d766c] sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; 2026 {SITE_NAME}. Dibuat oleh{" "}
             <a
               href={AUTHOR_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-stone-800 underline decoration-[#d6d3c9] underline-offset-2 transition-colors hover:text-[#b85637] hover:decoration-[#b85637]"
+              className="font-semibold text-[#3a2a24] underline decoration-[#e6cfc0] underline-offset-2 transition-colors hover:text-[#cc6441] hover:decoration-[#cc6441]"
             >
               {AUTHOR_NAME}
             </a>
@@ -89,7 +89,7 @@ export function SiteFooter() {
             href={REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-fit items-center gap-2 rounded-md border border-[#d6d3c9] bg-[#faf9f5] px-3 py-1.5 text-xs font-medium text-stone-800 transition-colors hover:border-stone-400 hover:bg-white hover:text-stone-950"
+            className="inline-flex w-fit items-center gap-2 rounded-full border border-[#e8d5c7] bg-[#fff8f3] px-3.5 py-1.5 text-xs font-semibold text-[#4b3830] transition-colors hover:border-[#cc6441] hover:bg-white hover:text-[#cc6441]"
           >
             <GitHubIcon className="h-4 w-4" />
             <span>Open Source Repository</span>

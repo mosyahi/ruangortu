@@ -224,29 +224,34 @@ export function ImmunizationWorkspace() {
   }
 
   return (
-    <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
+    <main className="animate-ro-fade-up mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
       {/* Page Header */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-stone-900">
-            Jadwal &amp; Tracker Imunisasi
-          </h1>
-          <p className="text-sm text-stone-600">
-            Acuan Program Pemerintah (gratis di Posyandu/Puskesmas) dan
-            rekomendasi tambahan IDAI untuk usia 0–5 tahun.
-          </p>
-        </div>
+      <div className="rounded-3xl border-[1.5px] border-[#d6e8f8] bg-gradient-to-r from-[#eef6ff] via-white to-[#fff8f3] p-5 sm:p-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="space-y-1">
+            <span className="inline-block rounded-full border border-[#cde1f5] bg-white px-3 py-0.5 text-xs font-bold text-[#276ea8]">
+              Perlindungan Vaksin Anak
+            </span>
+            <h1 className="text-2xl font-extrabold tracking-tight text-[#3a2a24]">
+              Jadwal &amp; Tracker Imunisasi
+            </h1>
+            <p className="text-sm text-[#6d5950]">
+              Acuan Program Pemerintah (gratis di Posyandu/Puskesmas) dan
+              rekomendasi tambahan IDAI untuk usia 0–5 tahun.
+            </p>
+          </div>
 
-        {hydrated && activeChild && (
-          <button
-            type="button"
-            onClick={handleExportBatchIcs}
-            className="inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-lg bg-[#b85637] px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-[#9a4328]"
-          >
-            <DownloadIcon className="h-3.5 w-3.5" />
-            <span>Export Pengingat (.ics)</span>
-          </button>
-        )}
+          {hydrated && activeChild && (
+            <button
+              type="button"
+              onClick={handleExportBatchIcs}
+              className="inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-full bg-[#cc6441] px-4 py-2 text-xs font-bold text-white shadow-xs transition-all hover:-translate-y-0.5 hover:bg-[#b45130]"
+            >
+              <DownloadIcon className="h-3.5 w-3.5" />
+              <span>Export Pengingat (.ics)</span>
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Multi-child switcher */}
@@ -289,7 +294,7 @@ export function ImmunizationWorkspace() {
 
       {/* Progress Card (when child active) OR Prompt (when no child) */}
       {hydrated && activeChild && childAge ? (
-        <section className="rounded-xl border border-[#e5e3dc] bg-white p-5">
+        <section className="ro-card p-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-0.5">
               <p className="text-sm font-semibold text-stone-900">
@@ -395,7 +400,7 @@ export function ImmunizationWorkspace() {
             return (
               <article
                 key={vaccine.id}
-                className="rounded-xl border border-[#e5e3dc] bg-white p-4 sm:p-5"
+                className="ro-card p-4 sm:p-5"
               >
                 <div className="flex items-start gap-3">
                   {activeChild && (
@@ -585,7 +590,7 @@ export function ImmunizationWorkspace() {
       </section>
 
       {/* Catch-up guide */}
-      <section className="rounded-xl border border-[#e5e3dc] bg-white p-5">
+      <section className="ro-card p-5">
         <h2 className="text-sm font-semibold text-stone-900">
           Prinsip Imunisasi Kejar (Jika Ada Jadwal Terlewat)
         </h2>
