@@ -64,6 +64,18 @@ export function formatDateId(iso: string): string {
   return `${date.getDate()} ${MONTH_NAMES_ID[date.getMonth()]} ${date.getFullYear()}`;
 }
 
+export function calculateAgeInMonthsAt(
+  birthDateIso: string,
+  targetDateIso: string
+): number | null {
+  const birth = parseIsoDate(birthDateIso);
+  const target = parseIsoDate(targetDateIso);
+  if (!birth || !target || target < birth) return null;
+  const diffDays =
+    (target.getTime() - birth.getTime()) / (1000 * 60 * 60 * 24);
+  return Math.round((diffDays / 30.4375) * 10) / 10;
+}
+
 export function calculateChildAge(
   birthDateIso: string,
   referenceDate: Date = new Date()
