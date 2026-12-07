@@ -44,32 +44,37 @@ export function ProfileManager() {
   }
 
   return (
-    <main className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 sm:py-10">
+    <main className="animate-ro-fade-up mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 sm:py-10">
       {/* Page Title */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-stone-900">
-            Profil Anak &amp; Backup Data
-          </h1>
-          <p className="text-sm text-stone-600">
-            Kelola satu atau beberapa profil anak. Profil yang dipilih aktif
-            akan digunakan di Dashboard, KMS, Imunisasi, dan Milestone.
-          </p>
-        </div>
+      <div className="rounded-3xl border-[1.5px] border-[#f2e2d6] bg-gradient-to-r from-[#ffefe5] via-white to-[#fff8f3] p-5 sm:p-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="space-y-1">
+            <span className="inline-block rounded-full border border-[#f2d8c8] bg-white px-3 py-0.5 text-xs font-bold text-[#cc6441]">
+              Keluarga &amp; Privasi Lokal
+            </span>
+            <h1 className="text-2xl font-extrabold tracking-tight text-[#3a2a24]">
+              Profil Anak &amp; Backup Data
+            </h1>
+            <p className="text-sm text-[#6d5950]">
+              Kelola satu atau beberapa profil anak. Profil yang dipilih aktif
+              akan digunakan di Dashboard, KMS, Imunisasi, dan Milestone.
+            </p>
+          </div>
 
-        {hydrated && store.children.length > 0 && !showAddForm && !editingChild && (
-          <button
-            type="button"
-            onClick={() => {
-              setEditingId(null);
-              setShowAddForm(true);
-            }}
-            className="inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-lg bg-[#b85637] px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#9a4328]"
-          >
-            <PlusIcon className="h-4 w-4" />
-            <span>Tambah Anak</span>
-          </button>
-        )}
+          {hydrated && store.children.length > 0 && !showAddForm && !editingChild && (
+            <button
+              type="button"
+              onClick={() => {
+                setEditingId(null);
+                setShowAddForm(true);
+              }}
+              className="inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-full bg-[#cc6441] px-4 py-2 text-sm font-bold text-white shadow-xs transition-all hover:-translate-y-0.5 hover:bg-[#b45130]"
+            >
+              <PlusIcon className="h-4 w-4" />
+              <span>Tambah Anak</span>
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Loading skeleton before hydration */}
@@ -79,7 +84,7 @@ export function ProfileManager() {
         <>
           {/* Add or Edit Form */}
           {(showAddForm || editingChild || store.children.length === 0) && (
-            <section className="rounded-xl border border-[#e5e3dc] bg-white p-5 sm:p-6">
+            <section className="ro-card p-5 sm:p-6">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="text-base font-semibold text-stone-900">

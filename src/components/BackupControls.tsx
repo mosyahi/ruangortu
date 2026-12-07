@@ -62,19 +62,17 @@ export function BackupControls({
   }
 
   return (
-    <div
-      className={`rounded-xl border border-[#e5e3dc] bg-white ${
-        compact ? "p-4" : "p-5"
-      }`}
-    >
+    <div className={`ro-card ${compact ? "p-4" : "p-5"}`}>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-start gap-2.5">
-          <LockIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#b85637]" />
+        <div className="flex items-start gap-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-[#ffefe5] text-[#cc6441]">
+            <LockIcon className="h-4 w-4" />
+          </span>
           <div className="space-y-0.5">
-            <p className="text-sm font-medium text-stone-900">
+            <p className="text-sm font-bold text-[#3a2a24]">
               Data 100% Privat di Perangkat Ini
             </p>
-            <p className="text-xs leading-relaxed text-stone-500">
+            <p className="text-xs leading-relaxed text-[#786258]">
               Semua catatan tersimpan lokal di browser tanpa server. Unduh
               backup JSON secara berkala agar aman saat ganti HP.
             </p>
@@ -86,7 +84,7 @@ export function BackupControls({
             type="button"
             onClick={handleExport}
             disabled={!hasData}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#d6d3c9] bg-[#faf9f5] px-3 py-1.5 text-xs font-medium text-stone-800 transition-colors hover:border-stone-400 hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#e8d5c7] bg-[#fff8f3] px-3.5 py-1.5 text-xs font-bold text-[#4d3830] transition-colors hover:border-[#cc6441] hover:bg-white hover:text-[#cc6441] disabled:cursor-not-allowed disabled:opacity-50"
           >
             <DownloadIcon className="h-3.5 w-3.5" />
             <span>Export JSON</span>
@@ -95,7 +93,7 @@ export function BackupControls({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#d6d3c9] bg-white px-3 py-1.5 text-xs font-medium text-stone-800 transition-colors hover:border-[#b85637] hover:text-[#b85637]"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#e8d5c7] bg-white px-3.5 py-1.5 text-xs font-bold text-[#4d3830] transition-colors hover:border-[#cc6441] hover:text-[#cc6441]"
           >
             <UploadIcon className="h-3.5 w-3.5" />
             <span>Import JSON</span>
@@ -114,10 +112,10 @@ export function BackupControls({
       {feedback && (
         <p
           role="status"
-          className={`mt-3 rounded-lg px-3 py-2 text-xs font-medium ${
+          className={`mt-3 rounded-xl px-3.5 py-2 text-xs font-semibold ${
             feedback.type === "ok"
-              ? "border border-[#dce8de] bg-[#f4faf5] text-[#1f6b3b]"
-              : "border border-[#f3d1ce] bg-[#fef3f2] text-[#b42318]"
+              ? "border border-[#cbe6d6] bg-[#ecf8f2] text-[#247858]"
+              : "border border-[#f7cfd5] bg-[#fff0f2] text-[#c93b4e]"
           }`}
         >
           {feedback.text}

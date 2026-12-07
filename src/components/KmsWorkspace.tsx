@@ -34,24 +34,24 @@ const TONE_STYLES: Record<StatusTone, string> = {
 
 function IndicatorCard({ item }: { item: IndicatorEvaluation }) {
   return (
-    <article className="rounded-xl border border-[#e5e3dc] bg-white p-4">
+    <article className="ro-card p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="space-y-0.5">
-          <p className="text-xs text-stone-500">{item.label}</p>
-          <p className="text-lg font-semibold tracking-tight text-stone-900">
+          <p className="text-xs font-semibold text-[#786258]">{item.label}</p>
+          <p className="text-lg font-extrabold tracking-tight text-[#3a2a24]">
             {formatZScore(item.zScore)}
           </p>
         </div>
         <span
-          className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${TONE_STYLES[item.tone]}`}
+          className={`rounded-full border px-2.5 py-0.5 text-xs font-bold ${TONE_STYLES[item.tone]}`}
         >
           {item.category}
         </span>
       </div>
-      <p className="mt-2 text-xs leading-relaxed text-stone-600">
+      <p className="mt-2 text-xs leading-relaxed text-[#59443b]">
         {item.summary}
       </p>
-      <p className="mt-1.5 text-xs leading-relaxed text-stone-500">
+      <p className="mt-1.5 text-xs leading-relaxed text-[#786258]">
         {item.actionTip}
       </p>
     </article>
@@ -363,54 +363,59 @@ export function KmsWorkspace() {
     isProfileMode && activeChild ? activeChild.gender : quickGender;
 
   return (
-    <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
+    <main className="animate-ro-fade-up mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
       {/* Page Header */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-stone-900">
-            Kalkulator Gizi &amp; KMS Digital
-          </h1>
-          <p className="text-sm text-stone-600">
-            Evaluasi Z-Score usia 0–60 bulan dan kurva pertumbuhan standar
-            Kemenkes RI (Permenkes No. 2/2020) &amp; WHO.
-          </p>
-        </div>
-
-        {/* Mode Switcher & Print */}
-        {hydrated && activeChild && (
-          <div className="flex flex-wrap items-center gap-2">
-            <Link
-              href="/cetak"
-              className="rounded-lg border border-[#d6d3c9] bg-white px-3 py-1.5 text-xs font-medium text-stone-700 transition-colors hover:border-[#b85637] hover:text-[#b85637]"
-            >
-              Cetak Ringkasan
-            </Link>
-            <div className="inline-flex w-fit rounded-lg border border-[#d6d3c9] bg-white p-0.5 text-xs">
-              <button
-                type="button"
-                onClick={() => setManualMode("auto")}
-                className={`cursor-pointer rounded-md px-3 py-1.5 font-medium transition-colors ${
-                  isProfileMode
-                    ? "bg-[#b85637] text-white"
-                    : "text-stone-600 hover:text-stone-900"
-                }`}
-              >
-                Profil {activeChild.name}
-              </button>
-              <button
-                type="button"
-                onClick={() => setManualMode("quick")}
-                className={`cursor-pointer rounded-md px-3 py-1.5 font-medium transition-colors ${
-                  !isProfileMode
-                    ? "bg-[#b85637] text-white"
-                    : "text-stone-600 hover:text-stone-900"
-                }`}
-              >
-                Hitung Cepat
-              </button>
-            </div>
+      <div className="rounded-3xl border-[1.5px] border-[#d6ede1] bg-gradient-to-r from-[#ecf8f2] via-white to-[#fff8f3] p-5 sm:p-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="space-y-1">
+            <span className="inline-block rounded-full bg-white px-3 py-0.5 text-xs font-bold text-[#247858] border border-[#cbe6d6]">
+              Pemantauan Pertumbuhan Anak
+            </span>
+            <h1 className="text-2xl font-extrabold tracking-tight text-[#3a2a24]">
+              Kalkulator Gizi &amp; KMS Digital
+            </h1>
+            <p className="text-sm text-[#6d5950]">
+              Evaluasi Z-Score usia 0–60 bulan dan kurva pertumbuhan standar
+              Kemenkes RI (Permenkes No. 2/2020) &amp; WHO.
+            </p>
           </div>
-        )}
+
+          {/* Mode Switcher & Print */}
+          {hydrated && activeChild && (
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                href="/cetak"
+                className="rounded-full border border-[#e6cfc0] bg-white px-3.5 py-1.5 text-xs font-bold text-[#59443b] transition-colors hover:border-[#cc6441] hover:text-[#cc6441]"
+              >
+                Cetak Ringkasan
+              </Link>
+              <div className="inline-flex w-fit rounded-full border border-[#e6cfc0] bg-white p-0.5 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setManualMode("auto")}
+                  className={`cursor-pointer rounded-full px-3 py-1.5 font-bold transition-colors ${
+                    isProfileMode
+                      ? "bg-[#cc6441] text-white"
+                      : "text-[#786258] hover:text-[#3a2a24]"
+                  }`}
+                >
+                  Profil {activeChild.name}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setManualMode("quick")}
+                  className={`cursor-pointer rounded-full px-3 py-1.5 font-bold transition-colors ${
+                    !isProfileMode
+                      ? "bg-[#cc6441] text-white"
+                      : "text-[#786258] hover:text-[#3a2a24]"
+                  }`}
+                >
+                  Hitung Cepat
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Multi-child switcher strip if >1 child */}
@@ -461,7 +466,7 @@ export function KmsWorkspace() {
       {/* Input Form + Evaluation Results */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left: Form */}
-        <section className="rounded-xl border border-[#e5e3dc] bg-white p-5 lg:col-span-5">
+        <section className="ro-card p-5 lg:col-span-5">
           {isProfileMode && activeChild ? (
             <form onSubmit={handleSaveMeasurement} className="space-y-4">
               <div className="space-y-0.5">
@@ -729,7 +734,7 @@ export function KmsWorkspace() {
       </div>
 
       {/* Interactive KMS Curve Chart */}
-      <section className="rounded-xl border border-[#e5e3dc] bg-white p-5">
+      <section className="ro-card p-5">
         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-sm font-semibold text-stone-900">
@@ -796,7 +801,7 @@ export function KmsWorkspace() {
 
       {/* Measurement History List (Profile mode) */}
       {isProfileMode && activeChild && (
-        <section className="rounded-xl border border-[#e5e3dc] bg-white p-5">
+        <section className="ro-card p-5">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-sm font-semibold text-stone-900">
               Riwayat Timbangan {activeChild.name} ({childRecords.length})

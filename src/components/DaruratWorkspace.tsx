@@ -12,9 +12,9 @@ export function DaruratWorkspace() {
     EMERGENCY_GUIDES.find((g) => g.id === activeId) ?? EMERGENCY_GUIDES[0];
 
   return (
-    <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
+    <main className="animate-ro-fade-up mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
       {/* Emergency Top Banner */}
-      <section className="rounded-xl border border-[#f3d1ce] bg-[#fef3f2] p-5 sm:p-6">
+      <section className="rounded-3xl border-[1.5px] border-[#f7cfd5] bg-gradient-to-r from-[#fff0f2] via-white to-[#fff8f3] p-5 sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#b42318]">
@@ -76,7 +76,7 @@ export function DaruratWorkspace() {
       </div>
 
       {/* Selected First-Aid Card */}
-      <article className="space-y-5 rounded-xl border border-[#e5e3dc] bg-white p-5 sm:p-6">
+      <article className="ro-card space-y-5 p-5 sm:p-6">
         <header className="space-y-1 border-b border-[#f0eee8] pb-4">
           <h2 className="text-lg font-semibold text-stone-900 sm:text-xl">
             {activeGuide.title}
@@ -134,7 +134,7 @@ export function DaruratWorkspace() {
       </article>
 
       {/* Emergency Contacts Directory */}
-      <section className="rounded-xl border border-[#e5e3dc] bg-white p-5">
+      <section className="ro-card p-5">
         <h2 className="text-sm font-semibold text-stone-900">
           Nomor Darurat Resmi Indonesia
         </h2>

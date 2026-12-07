@@ -84,42 +84,47 @@ export function TumbuhWorkspace() {
   }, [activeMpasiBracket, menuTagFilter]);
 
   return (
-    <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
+    <main className="animate-ro-fade-up mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
       {/* Header + 2-Tab Switcher */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-stone-900">
-            Milestone KPSP &amp; Panduan MPASI
-          </h1>
-          <p className="text-sm text-stone-600">
-            Pantau perkembangan 4 aspek acuan Buku KIA/KPSP dan lihat ide menu
-            MPASI lokal terjangkau sesuai usia anak.
-          </p>
-        </div>
+      <div className="rounded-3xl border-[1.5px] border-[#f5e3b3] bg-gradient-to-r from-[#fff8e1] via-white to-[#fff8f3] p-5 sm:p-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="space-y-1">
+            <span className="inline-block rounded-full border border-[#f2dc9b] bg-white px-3 py-0.5 text-xs font-bold text-[#9d6910]">
+              Stimulasi &amp; Gizi Harian
+            </span>
+            <h1 className="text-2xl font-extrabold tracking-tight text-[#3a2a24]">
+              Milestone KPSP &amp; Panduan MPASI
+            </h1>
+            <p className="text-sm text-[#6d5950]">
+              Pantau perkembangan 4 aspek acuan Buku KIA/KPSP dan lihat ide menu
+              MPASI lokal terjangkau sesuai usia anak.
+            </p>
+          </div>
 
-        <div className="inline-flex w-fit rounded-lg border border-[#d6d3c9] bg-white p-0.5 text-xs">
-          <button
-            type="button"
-            onClick={() => setTab("milestone")}
-            className={`cursor-pointer rounded-md px-3 py-1.5 font-medium transition-colors ${
-              tab === "milestone"
-                ? "bg-[#b85637] text-white"
-                : "text-stone-600 hover:text-stone-900"
-            }`}
-          >
-            Milestone KPSP
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab("mpasi")}
-            className={`cursor-pointer rounded-md px-3 py-1.5 font-medium transition-colors ${
-              tab === "mpasi"
-                ? "bg-[#b85637] text-white"
-                : "text-stone-600 hover:text-stone-900"
-            }`}
-          >
-            Panduan MPASI
-          </button>
+          <div className="inline-flex w-fit rounded-full border border-[#e6cfc0] bg-white p-0.5 text-xs">
+            <button
+              type="button"
+              onClick={() => setTab("milestone")}
+              className={`cursor-pointer rounded-full px-3.5 py-1.5 font-bold transition-colors ${
+                tab === "milestone"
+                  ? "bg-[#cc6441] text-white"
+                  : "text-[#786258] hover:text-[#3a2a24]"
+              }`}
+            >
+              Milestone KPSP
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab("mpasi")}
+              className={`cursor-pointer rounded-full px-3.5 py-1.5 font-bold transition-colors ${
+                tab === "mpasi"
+                  ? "bg-[#cc6441] text-white"
+                  : "text-[#786258] hover:text-[#3a2a24]"
+              }`}
+            >
+              Panduan MPASI
+            </button>
+          </div>
         </div>
       </div>
 
@@ -180,7 +185,7 @@ export function TumbuhWorkspace() {
           </div>
 
           {/* Stage Overview + Progress */}
-          <section className="rounded-xl border border-[#e5e3dc] bg-white p-5">
+          <section className="ro-card p-5">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div className="space-y-0.5">
                 <h2 className="text-base font-semibold text-stone-900">
@@ -258,9 +263,9 @@ export function TumbuhWorkspace() {
                   onClick={() => {
                     if (activeChild) toggleMilestoneItem(activeChild.id, item.id);
                   }}
-                  className={`flex items-start gap-3 rounded-xl border border-[#e5e3dc] bg-white p-4 transition-colors ${
+                  className={`ro-card flex items-start gap-3 p-4 transition-colors ${
                     activeChild
-                      ? "cursor-pointer hover:border-[#b85637]"
+                      ? "cursor-pointer hover:border-[#cc6441]"
                       : ""
                   }`}
                 >
@@ -384,7 +389,7 @@ export function TumbuhWorkspace() {
           </div>
 
           {/* Texture, Portion, Frequency Card */}
-          <section className="rounded-xl border border-[#e5e3dc] bg-white p-5 space-y-4">
+          <section className="ro-card p-5 space-y-4">
             <div className="grid gap-4 sm:grid-cols-3 text-xs">
               <div className="space-y-1">
                 <p className="font-semibold text-stone-900">Tekstur</p>
@@ -413,7 +418,7 @@ export function TumbuhWorkspace() {
           </section>
 
           {/* 4 Pillars */}
-          <section className="rounded-xl border border-[#e5e3dc] bg-white p-5">
+          <section className="ro-card p-5">
             <h2 className="text-sm font-semibold text-stone-900">
               4 Pilar Menu Lengkap MPASI (Standar IDAI &amp; Kemenkes)
             </h2>
@@ -477,7 +482,7 @@ export function TumbuhWorkspace() {
                   return (
                     <article
                       key={menu.id}
-                      className="rounded-xl border border-[#e5e3dc] bg-white p-5 space-y-2.5"
+                      className="ro-card p-5 space-y-2.5"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <h3 className="text-sm font-semibold text-stone-900">
