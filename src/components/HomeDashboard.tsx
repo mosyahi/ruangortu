@@ -15,6 +15,7 @@ import {
   SparkleIcon,
 } from "@/components/Icons";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
+import { IMMUNIZATION_SCHEDULE } from "@/data/immunizations";
 import {
   calculateAgeInMonthsAt,
   calculateChildAge,
@@ -22,6 +23,7 @@ import {
   getAgePhaseInfo,
 } from "@/lib/age";
 import { evaluateGrowth } from "@/lib/anthropometry";
+import { addMonthsToIso } from "@/lib/ics";
 import {
   addChildProfile,
   seedDemoProfiles,
@@ -208,6 +210,18 @@ export function HomeDashboard() {
   if (activeChild.birthHeadCm)
     birthSummary.push(`LK lahir ${activeChild.birthHeadCm} cm`);
 
+  const childVaccines = store.immunizations[activeChild.id] ?? {};
+  const govVaccines = IMMUNIZATION_SCHEDULE.filter(
+    (v) => v.program === "pemerintah"
+  );
+  const govDoneCount = govVaccines.filter(
+    (v) => childVaccines[v.id]?.done
+  ).length;
+  const nextPendingVaccine =
+    govVaccines.find((v) => !childVaccines[v.id]?.done) ??
+    IMMUNIZATION_SCHEDULE.find((v) => !childVaccines[v.id]?.done) ??
+    null;
+
   return (
     <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
       {/* Multi-child quick switcher */}
@@ -341,10 +355,17 @@ export function HomeDashboard() {
               <ArrowRightIcon className="h-4 w-4 text-stone-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#b85637]" />
             </div>
             <p className="text-sm font-semibold text-stone-900">
-              Rekomendasi Usia {age.shortLabel}
+              {govDoneCount}/{govVaccines.length} Vaksin Pemerintah Selesai
             </p>
             <p className="text-xs leading-relaxed text-stone-500">
-              {phase.nextVaccineHint}
+              {nextPendingVaccine
+                ? `Berikutnya: ${nextPendingVaccine.shortName} (${formatDateId(
+                    addMonthsToIso(
+                      activeChild.birthDate,
+                      nextPendingVaccine.recommendedMonth
+                    )
+                  )}).`
+                : phase.nextVaccineHint}
             </p>
           </div>
         </Link>
