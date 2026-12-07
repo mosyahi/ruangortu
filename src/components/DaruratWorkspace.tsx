@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { BabyAlertScene } from "@/components/AnimatedScenes";
 import { AlertIcon } from "@/components/Icons";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { EMERGENCY_CONTACTS, EMERGENCY_GUIDES } from "@/data/emergency";
@@ -13,38 +14,40 @@ export function DaruratWorkspace() {
 
   return (
     <main className="animate-ro-fade-up mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
-      {/* Emergency Top Banner */}
-      <section className="rounded-3xl border-[1.5px] border-[#f7cfd5] bg-gradient-to-r from-[#fff0f2] via-white to-[#fff8f3] p-5 sm:p-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#b42318]">
-              <AlertIcon className="h-4 w-4" />
+      {/* Emergency Top Banner with Animated Fever Baby & Pulsing Cross */}
+      <section className="rounded-[2rem] border-2 border-[#f7cad1] bg-gradient-to-br from-[#fff0f2] via-white to-[#fff9f4] p-5 sm:p-6">
+        <div className="flex flex-col-reverse items-center gap-5 sm:flex-row sm:justify-between">
+          <div className="space-y-2.5 text-center sm:text-left">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#ffe2e6] px-3 py-0.5 text-xs font-extrabold text-[#c42f42]">
+              <AlertIcon className="h-3.5 w-3.5" />
               <span>Kartu Pertolongan Pertama (1-Klik)</span>
             </div>
-            <h1 className="text-xl font-semibold tracking-tight text-stone-900 sm:text-2xl">
-              Panduan Cepat Kondisi Darurat Anak
+            <h1 className="text-xl font-extrabold tracking-tight text-[#362620] sm:text-2xl">
+              Tanda Bahaya &amp; Panduan Cepat Darurat Anak
             </h1>
-            <p className="max-w-2xl text-xs leading-relaxed text-stone-700 sm:text-sm">
+            <p className="max-w-xl text-xs leading-relaxed text-[#6d5950] sm:text-sm">
               Tetap tenang. Bila anak tidak sadar, kesulitan bernapas, bibir
               membiru, atau kejang &gt;5 menit, segera hubungi layanan darurat
               atau bawa langsung ke IGD terdekat.
             </p>
+
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-1 sm:justify-start">
+              <a
+                href="tel:119"
+                className="inline-flex items-center rounded-full border-b-[3px] border-[#961f2f] bg-[#c42f42] px-5 py-2.5 text-sm font-extrabold text-white transition-transform hover:-translate-y-0.5 hover:bg-[#ad2537]"
+              >
+                Hubungi 119
+              </a>
+              <a
+                href="tel:112"
+                className="inline-flex items-center rounded-full border-2 border-[#c42f42] bg-white px-4 py-2 text-sm font-extrabold text-[#c42f42] transition-colors hover:bg-[#fff0f2]"
+              >
+                Darurat 112
+              </a>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <a
-              href="tel:119"
-              className="inline-flex items-center rounded-lg bg-[#b42318] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#912018]"
-            >
-              Hubungi 119
-            </a>
-            <a
-              href="tel:112"
-              className="inline-flex items-center rounded-lg border border-[#b42318] bg-white px-3.5 py-2.5 text-sm font-semibold text-[#b42318] transition-colors hover:bg-[#fef3f2]"
-            >
-              Darurat 112
-            </a>
-          </div>
+          <BabyAlertScene className="h-36 w-36 sm:h-40 sm:w-40" />
         </div>
       </section>
 

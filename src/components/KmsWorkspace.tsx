@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { BabyAlertScene, BabyGrowthScene } from "@/components/AnimatedScenes";
 import { TrashIcon } from "@/components/Icons";
 import { KmsChart, type KmsChartPoint } from "@/components/KmsChart";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
@@ -364,57 +365,59 @@ export function KmsWorkspace() {
 
   return (
     <main className="animate-ro-fade-up mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
-      {/* Page Header */}
-      <div className="rounded-3xl border-[1.5px] border-[#d6ede1] bg-gradient-to-r from-[#ecf8f2] via-white to-[#fff8f3] p-5 sm:p-6">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div className="space-y-1">
-            <span className="inline-block rounded-full bg-white px-3 py-0.5 text-xs font-bold text-[#247858] border border-[#cbe6d6]">
+      {/* Page Header with Animated Growth Baby Scene */}
+      <div className="rounded-[2rem] border-2 border-[#d4ecdf] bg-gradient-to-br from-[#eaf9f1] via-white to-[#fff9f4] p-5 sm:p-6">
+        <div className="flex flex-col-reverse items-center gap-4 sm:flex-row sm:justify-between">
+          <div className="space-y-2 text-center sm:text-left">
+            <span className="inline-block rounded-full border border-[#c6e7d6] bg-white px-3 py-0.5 text-xs font-extrabold text-[#227a57]">
               Pemantauan Pertumbuhan Anak
             </span>
-            <h1 className="text-2xl font-extrabold tracking-tight text-[#3a2a24]">
+            <h1 className="text-2xl font-extrabold tracking-tight text-[#362620]">
               Kalkulator Gizi &amp; KMS Digital
             </h1>
-            <p className="text-sm text-[#6d5950]">
+            <p className="max-w-xl text-sm text-[#6d5950]">
               Evaluasi Z-Score usia 0–60 bulan dan kurva pertumbuhan standar
               Kemenkes RI (Permenkes No. 2/2020) &amp; WHO.
             </p>
+
+            {/* Mode Switcher & Print */}
+            {hydrated && activeChild && (
+              <div className="flex flex-wrap items-center justify-center gap-2 pt-1 sm:justify-start">
+                <Link
+                  href="/cetak"
+                  className="ro-btn-soft px-3.5 py-1.5 text-xs font-extrabold"
+                >
+                  Cetak Ringkasan
+                </Link>
+                <div className="inline-flex w-fit rounded-full border-2 border-[#ecd6c7] bg-white p-0.5 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setManualMode("auto")}
+                    className={`cursor-pointer rounded-full px-3 py-1 font-extrabold transition-colors ${
+                      isProfileMode
+                        ? "bg-[#d4623e] text-white"
+                        : "text-[#765f55] hover:text-[#362620]"
+                    }`}
+                  >
+                    Profil {activeChild.name}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setManualMode("quick")}
+                    className={`cursor-pointer rounded-full px-3 py-1 font-extrabold transition-colors ${
+                      !isProfileMode
+                        ? "bg-[#d4623e] text-white"
+                        : "text-[#765f55] hover:text-[#362620]"
+                    }`}
+                  >
+                    Hitung Cepat
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
 
-          {/* Mode Switcher & Print */}
-          {hydrated && activeChild && (
-            <div className="flex flex-wrap items-center gap-2">
-              <Link
-                href="/cetak"
-                className="rounded-full border border-[#e6cfc0] bg-white px-3.5 py-1.5 text-xs font-bold text-[#59443b] transition-colors hover:border-[#cc6441] hover:text-[#cc6441]"
-              >
-                Cetak Ringkasan
-              </Link>
-              <div className="inline-flex w-fit rounded-full border border-[#e6cfc0] bg-white p-0.5 text-xs">
-                <button
-                  type="button"
-                  onClick={() => setManualMode("auto")}
-                  className={`cursor-pointer rounded-full px-3 py-1.5 font-bold transition-colors ${
-                    isProfileMode
-                      ? "bg-[#cc6441] text-white"
-                      : "text-[#786258] hover:text-[#3a2a24]"
-                  }`}
-                >
-                  Profil {activeChild.name}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setManualMode("quick")}
-                  className={`cursor-pointer rounded-full px-3 py-1.5 font-bold transition-colors ${
-                    !isProfileMode
-                      ? "bg-[#cc6441] text-white"
-                      : "text-[#786258] hover:text-[#3a2a24]"
-                  }`}
-                >
-                  Hitung Cepat
-                </button>
-              </div>
-            </div>
-          )}
+          <BabyGrowthScene className="h-32 w-32 sm:h-36 sm:w-36" />
         </div>
       </div>
 
@@ -698,18 +701,23 @@ export function KmsWorkspace() {
         <section className="space-y-3 lg:col-span-7">
           {weightTrend && (
             <div
-              className={`rounded-xl border px-4 py-3.5 text-xs ${
+              className={`flex items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-xs ${
                 weightTrend.status === "naik"
-                  ? "border-[#dce8de] bg-[#f4faf5] text-[#1f6b3b]"
+                  ? "border-[#cce7d7] bg-[#eefaf3] text-[#1f6b3b]"
                   : weightTrend.status === "mendatar"
-                    ? "border-[#f2dfc0] bg-[#fef9ee] text-[#9a5b13]"
-                    : "border-[#f3d1ce] bg-[#fef3f2] text-[#b42318]"
+                    ? "border-[#f3dcb3] bg-[#fff8e6] text-[#9a5b13]"
+                    : "border-[#f7cad1] bg-[#fff0f2] text-[#c42f42]"
               }`}
             >
-              <p className="font-semibold">{weightTrend.headline}</p>
-              <p className="mt-1 leading-relaxed opacity-90">
-                {weightTrend.advice}
-              </p>
+              {weightTrend.status === "turun" && (
+                <BabyAlertScene compact className="h-16 w-16 shrink-0" />
+              )}
+              <div>
+                <p className="font-extrabold">{weightTrend.headline}</p>
+                <p className="mt-1 leading-relaxed opacity-90">
+                  {weightTrend.advice}
+                </p>
+              </div>
             </div>
           )}
 

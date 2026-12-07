@@ -8,11 +8,11 @@ import { SITE_NAME } from "@/lib/site";
 import { useRuangOrtuStore } from "@/lib/use-ruangortu-store";
 
 const NAV_LINKS = [
-  { href: "/", label: "Beranda" },
-  { href: "/kms", label: "Gizi & KMS" },
-  { href: "/imunisasi", label: "Imunisasi" },
-  { href: "/tumbuh", label: "Tumbuh & MPASI" },
-  { href: "/pustaka", label: "Pustaka" },
+  { href: "/", label: "Beranda", activeClass: "bg-[#ffede2] text-[#d4623e]" },
+  { href: "/kms", label: "Gizi & KMS", activeClass: "bg-[#e6f7ee] text-[#227a57]" },
+  { href: "/imunisasi", label: "Imunisasi", activeClass: "bg-[#e9f4ff] text-[#246da8]" },
+  { href: "/tumbuh", label: "Tumbuh & MPASI", activeClass: "bg-[#fff5d6] text-[#9b660d]" },
+  { href: "/pustaka", label: "Pustaka", activeClass: "bg-[#f2edff] text-[#6446a6]" },
 ];
 
 export function SiteHeader() {
@@ -22,17 +22,17 @@ export function SiteHeader() {
   const childAge = activeChild ? calculateChildAge(activeChild.birthDate) : null;
 
   return (
-    <header className="no-print sticky top-0 z-30 border-b border-[#f2e2d6] bg-[#fff8f3]/92 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
-        <div className="flex items-center gap-5">
+    <header className="no-print sticky top-0 z-30 px-3 pt-2.5 sm:px-6 sm:pt-3.5">
+      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 rounded-full border-2 border-[#f2e2d6] bg-white/92 px-3 shadow-[0_10px_28px_-16px_rgba(180,81,48,0.22)] backdrop-blur-md sm:h-16 sm:px-4">
+        <div className="flex items-center gap-4">
           <Link
             href="/"
-            className="group inline-flex items-center gap-2.5 font-extrabold tracking-tight text-[#3a2a24]"
+            className="group inline-flex items-center gap-2 font-extrabold tracking-tight text-[#362620]"
           >
-            <span className="hover-wiggle flex h-9 w-9 items-center justify-center rounded-2xl border border-[#f2e2d6] bg-white shadow-2xs transition-transform">
-              <RuangOrtuLogo size={26} className="h-6 w-6" />
+            <span className="hover-wiggle flex h-9 w-9 items-center justify-center rounded-full bg-[#fff3ea] border border-[#f5dccb]">
+              <RuangOrtuLogo size={24} className="h-6 w-6" />
             </span>
-            <span className="text-lg">{SITE_NAME}</span>
+            <span className="text-base sm:text-lg">{SITE_NAME}</span>
           </Link>
 
           <nav
@@ -50,8 +50,8 @@ export function SiteHeader() {
                   href={item.href}
                   className={
                     isActive
-                      ? "rounded-full bg-[#ffefe5] px-3.5 py-1.5 font-bold text-[#cc6441]"
-                      : "rounded-full px-3 py-1.5 font-semibold text-[#786258] transition-colors hover:bg-white/80 hover:text-[#3a2a24]"
+                      ? `rounded-full px-3.5 py-1.5 font-extrabold transition-all ${item.activeClass}`
+                      : "rounded-full px-3 py-1.5 font-bold text-[#765f55] transition-colors hover:bg-[#fff6ef] hover:text-[#362620]"
                   }
                 >
                   {item.label}
@@ -61,38 +61,38 @@ export function SiteHeader() {
           </nav>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <Link
             href="/profil"
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-all ${
+            className={`inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1.5 text-xs font-extrabold transition-all ${
               pathname.startsWith("/profil")
-                ? "border-[#cc6441] bg-[#ffefe5] text-[#cc6441]"
-                : "border-[#eed8c9] bg-white text-[#59443b] hover:border-[#d9724e] hover:text-[#cc6441]"
+                ? "border-[#d4623e] bg-[#ffede2] text-[#d4623e]"
+                : "border-[#f0dfd2] bg-[#fffaf6] text-[#59443b] hover:border-[#d4623e] hover:text-[#d4623e]"
             }`}
           >
             <UserIcon className="h-3.5 w-3.5 shrink-0" />
             {hydrated && activeChild ? (
-              <span className="max-w-[115px] truncate sm:max-w-[155px]">
+              <span className="max-w-[92px] truncate sm:max-w-[140px]">
                 {activeChild.name}
                 {childAge?.isValid ? ` · ${childAge.shortLabel}` : ""}
               </span>
             ) : (
-              <span>Profil Anak</span>
+              <span>Profil</span>
             )}
           </Link>
 
           <Link
             href="/darurat"
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition-all ${
+            className={`inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1.5 text-xs font-extrabold transition-all ${
               pathname.startsWith("/darurat")
-                ? "border-[#c93b4e] bg-[#c93b4e] text-white"
-                : "border-[#f7cfd5] bg-[#fff0f2] text-[#c93b4e] hover:border-[#c93b4e]"
+                ? "border-[#c42f42] bg-[#c42f42] text-white"
+                : "border-[#f7cad1] bg-[#fff0f2] text-[#c42f42] hover:border-[#c42f42]"
             }`}
           >
             <span className="relative flex h-2 w-2">
               <span
-                className={`animate-ro-pulse-dot absolute inline-flex h-full w-full rounded-full ${
-                  pathname.startsWith("/darurat") ? "bg-white" : "bg-[#c93b4e]"
+                className={`animate-ro-alert-pulse absolute inline-flex h-full w-full rounded-full ${
+                  pathname.startsWith("/darurat") ? "bg-white" : "bg-[#d9384a]"
                 }`}
               />
             </span>
