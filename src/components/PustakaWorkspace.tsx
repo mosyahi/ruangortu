@@ -142,7 +142,7 @@ export function PustakaWorkspace() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Cari: GTM, demam, bedong, bicara..."
+            placeholder="Cari: DBD, kuning, kolik, madu, GTM, bedong..."
             className="w-full rounded-lg border border-[#d6d3c9] bg-white px-3 py-1.5 text-xs text-stone-900 placeholder:text-stone-400 focus:border-[#b85637] focus:outline-none"
           />
         </label>

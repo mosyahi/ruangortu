@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { BabyMpasiScene } from "@/components/AnimatedScenes";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
+import { MpasiPlannerWidget } from "@/components/MpasiPlannerWidget";
 import { WarningAlertBox } from "@/components/WarningAlertBox";
 import {
   DOMAIN_LABELS,
@@ -548,6 +549,20 @@ export function TumbuhWorkspace() {
                 })}
               </div>
             )}
+          </section>
+
+          {/* 7-Day MPASI & Market Shopping List Generator */}
+          <section className="ro-card p-5 space-y-3">
+            <div className="space-y-0.5">
+              <h2 className="text-sm font-extrabold text-[#362620]">
+                Generator Rencana MPASI 7 Hari &amp; Daftar Belanja Pasar
+              </h2>
+              <p className="text-xs text-[#765f55]">
+                Centang bahan yang tersedia di rumah untuk menyusun jadwal
+                mingguan hemat &amp; salin ke WhatsApp.
+              </p>
+            </div>
+            <MpasiPlannerWidget />
           </section>
 
           {/* Feeding Rules */}

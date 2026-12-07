@@ -1,3 +1,9 @@
+import {
+  EXTRA_CASE_STUDIES,
+  EXTRA_PARENTING_ARTICLES,
+  EXTRA_PARENTING_MYTHS,
+} from "@/data/parenting-extra";
+
 export type ArticleCategory =
   | "Newborn"
   | "ASI & Menyusui"
@@ -46,7 +52,7 @@ export interface ParentingMyth {
   sources: readonly string[];
 }
 
-export const PARENTING_ARTICLES: readonly ParentingArticle[] = [
+const BASE_PARENTING_ARTICLES: readonly ParentingArticle[] = [
   {
     slug: "tidur-aman-bayi-dan-perawatan-newborn",
     category: "Newborn",
@@ -326,7 +332,7 @@ export const PARENTING_ARTICLES: readonly ParentingArticle[] = [
   },
 ];
 
-export const PARENTING_CASE_STUDIES: readonly ParentingCaseStudy[] = [
+const BASE_PARENTING_CASE_STUDIES: readonly ParentingCaseStudy[] = [
   {
     id: "kasus-gtm-tumbuh-gigi",
     badge: "MPASI & GTM",
@@ -468,7 +474,7 @@ export const PARENTING_CASE_STUDIES: readonly ParentingCaseStudy[] = [
   },
 ];
 
-export const PARENTING_MYTHS: readonly ParentingMyth[] = [
+const BASE_PARENTING_MYTHS: readonly ParentingMyth[] = [
   {
     id: "mitos-bedong",
     topic: "Newborn",
@@ -549,4 +555,19 @@ export const PARENTING_MYTHS: readonly ParentingMyth[] = [
       "Nilai kecukupan ASI dari tanda objektif: minimal 6 popok basah per hari dan kenaikan berat badan bulanan yang sesuai kurva KMS.",
     sources: ["IDAI", "WHO"],
   },
+];
+
+export const PARENTING_ARTICLES: readonly ParentingArticle[] = [
+  ...BASE_PARENTING_ARTICLES,
+  ...EXTRA_PARENTING_ARTICLES,
+];
+
+export const PARENTING_CASE_STUDIES: readonly ParentingCaseStudy[] = [
+  ...BASE_PARENTING_CASE_STUDIES,
+  ...EXTRA_CASE_STUDIES,
+];
+
+export const PARENTING_MYTHS: readonly ParentingMyth[] = [
+  ...BASE_PARENTING_MYTHS,
+  ...EXTRA_PARENTING_MYTHS,
 ];
