@@ -376,31 +376,39 @@ export function KmsWorkspace() {
           </p>
         </div>
 
-        {/* Mode Switcher */}
+        {/* Mode Switcher & Print */}
         {hydrated && activeChild && (
-          <div className="inline-flex w-fit rounded-lg border border-[#d6d3c9] bg-white p-0.5 text-xs">
-            <button
-              type="button"
-              onClick={() => setManualMode("auto")}
-              className={`cursor-pointer rounded-md px-3 py-1.5 font-medium transition-colors ${
-                isProfileMode
-                  ? "bg-[#b85637] text-white"
-                  : "text-stone-600 hover:text-stone-900"
-              }`}
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/cetak"
+              className="rounded-lg border border-[#d6d3c9] bg-white px-3 py-1.5 text-xs font-medium text-stone-700 transition-colors hover:border-[#b85637] hover:text-[#b85637]"
             >
-              Profil {activeChild.name}
-            </button>
-            <button
-              type="button"
-              onClick={() => setManualMode("quick")}
-              className={`cursor-pointer rounded-md px-3 py-1.5 font-medium transition-colors ${
-                !isProfileMode
-                  ? "bg-[#b85637] text-white"
-                  : "text-stone-600 hover:text-stone-900"
-              }`}
-            >
-              Hitung Cepat
-            </button>
+              Cetak Ringkasan
+            </Link>
+            <div className="inline-flex w-fit rounded-lg border border-[#d6d3c9] bg-white p-0.5 text-xs">
+              <button
+                type="button"
+                onClick={() => setManualMode("auto")}
+                className={`cursor-pointer rounded-md px-3 py-1.5 font-medium transition-colors ${
+                  isProfileMode
+                    ? "bg-[#b85637] text-white"
+                    : "text-stone-600 hover:text-stone-900"
+                }`}
+              >
+                Profil {activeChild.name}
+              </button>
+              <button
+                type="button"
+                onClick={() => setManualMode("quick")}
+                className={`cursor-pointer rounded-md px-3 py-1.5 font-medium transition-colors ${
+                  !isProfileMode
+                    ? "bg-[#b85637] text-white"
+                    : "text-stone-600 hover:text-stone-900"
+                }`}
+              >
+                Hitung Cepat
+              </button>
+            </div>
           </div>
         )}
       </div>

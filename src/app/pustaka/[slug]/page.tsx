@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { PARENTING_ARTICLES } from "@/data/parenting";
+import { getSiteUrl, SITE_NAME } from "@/lib/site";
 
 export function generateStaticParams() {
   return PARENTING_ARTICLES.map((article) => ({ slug: article.slug }));
@@ -21,6 +22,25 @@ export async function generateMetadata({
   return {
     title: article.title,
     description: article.excerpt,
+    alternates: {
+      canonical: `/pustaka/${article.slug}`,
+    },
+    openGraph: {
+      type: "article",
+      locale: "id_ID",
+      title: article.title,
+      description: article.excerpt,
+      url: `/pustaka/${article.slug}`,
+      siteName: SITE_NAME,
+      images: [
+        {
+          url: "/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: article.title,
+        },
+      ],
+    },
   };
 }
 
@@ -37,9 +57,30 @@ export default async function PustakaArticlePage({
     0,
     3
   );
+  const siteUrl = getSiteUrl();
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.excerpt,
+    inLanguage: "id-ID",
+    mainEntityOfPage: `${siteUrl}/pustaka/${article.slug}`,
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/icon-512.png`,
+      },
+    },
+  };
 
   return (
     <main className="mx-auto max-w-3xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <Link
         href="/pustaka"
         className="inline-flex items-center text-xs font-medium text-stone-600 hover:text-[#b85637]"

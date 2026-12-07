@@ -297,12 +297,20 @@ export function HomeDashboard() {
             )}
           </div>
 
-          <Link
-            href="/profil"
-            className="inline-flex w-fit shrink-0 items-center rounded-lg border border-[#d6d3c9] bg-[#faf9f5] px-3 py-1.5 text-xs font-medium text-stone-700 transition-colors hover:border-stone-400 hover:bg-white hover:text-stone-900"
-          >
-            Edit Profil
-          </Link>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <Link
+              href="/cetak"
+              className="inline-flex w-fit items-center rounded-lg border border-[#d6d3c9] bg-white px-3 py-1.5 text-xs font-medium text-stone-700 transition-colors hover:border-[#b85637] hover:text-[#b85637]"
+            >
+              Cetak Ringkasan
+            </Link>
+            <Link
+              href="/profil"
+              className="inline-flex w-fit items-center rounded-lg border border-[#d6d3c9] bg-[#faf9f5] px-3 py-1.5 text-xs font-medium text-stone-700 transition-colors hover:border-stone-400 hover:bg-white hover:text-stone-900"
+            >
+              Edit Profil
+            </Link>
+          </div>
         </div>
       </section>
 
